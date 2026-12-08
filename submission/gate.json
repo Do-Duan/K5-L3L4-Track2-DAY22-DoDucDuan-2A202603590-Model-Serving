@@ -1,6 +1,6 @@
 {
- "max_mean_kld": null,
- "min_same_top_pct": null,
- "max_vi_drop_pts": null,
- "why": ""
+ "max_mean_kld": 0.05,
+ "min_same_top_pct": 90,
+ "max_vi_drop_pts": 3.4,
+ "why": "Trợ lý Vận hành trả lời tài xế bằng số cụ thể (biển số, giờ, khối lượng), nên bản quant phải gần như không lệch phân phối so với 16 bit: mean KLD ≤ 0,05 và ≥ 90 % token đầu trùng base; với 30 task tiếng Việt mỗi câu là 3,3 điểm, chỉ chấp nhận sai thêm tối đa 1 câu so với bản BF16 (≤ 3,4 điểm), vì sai thêm 2 câu trở lên là mất chất lượng thật, không còn là nhiễu."
 }
