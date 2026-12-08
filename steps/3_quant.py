@@ -46,8 +46,8 @@ def read_gate() -> dict:
     return g
 
 
-def bench(model: str, repeats: int) -> dict:
-    out = subprocess.run([find("llama-bench"), "-m", model, "-p", "512", "-n", "128", "-r", str(repeats), "-o", "json"],
+def bench(model: str, repeats: int, extra: list[str] | None = None) -> dict:
+    out = subprocess.run([find("llama-bench"), "-m", model, "-p", "512", "-n", "128", "-r", str(repeats), "-o", "json"] + list(extra or []),
                          capture_output=True, text=True, timeout=1800)
     if out.returncode != 0:
         raise SystemExit(f"llama-bench lỗi:\n{out.stderr[-1500:]}")
@@ -106,7 +106,9 @@ def main():
     ap.add_argument("--repeats", type=int, default=5)
     ap.add_argument("--reference", help="model so điểm tiếng Việt (mặc định: file lớn nhất trong --models)")
     ap.add_argument("--port", type=int, default=8792)
+    ap.add_argument("--bench-args", default="", help='cờ thêm cho llama-bench trong một chuỗi, ví dụ: --bench-args "-fa 0"')
     a = ap.parse_args()
+    a.bench_args = a.bench_args.split()
     gate = read_gate()
     if not (a.kld_base or a.base_model):
         raise SystemExit("Cần --kld-base (GV cấp) hoặc --base-model (tự tính).")
@@ -116,7 +118,7 @@ def main():
     for m in a.models:
         name = Path(m).name
         print(f"… {name}: llama-bench ×{a.repeats}")
-        b = bench(m, a.repeats)
+        b = bench(m, a.repeats, a.bench_args)
         print(f"… {name}: KLD ({a.chunks} chunk)")
         k = kld(m, base, a.ctx, a.chunks, ROOT / "results" / "logs" / f"kld-{Path(m).stem}.log")
         print(f"… {name}: 30 task tiếng Việt")
@@ -144,7 +146,7 @@ def main():
                   {"name": "điểm VN %", "vals": [r["vi"]["score_pct"] for r in rows]},
                   {"name": "same-top %", "vals": [r["kld"]["same_top_pct"] for r in rows]}],
                  title="Quant ladder: tốc độ decode, điểm tiếng Việt, tỉ lệ trùng token đầu", ylabel="")
-    save("quant.json", stamp(f"llama.cpp {version()}", gate_thresholds=gate, kld_base=Path(base).name, rows=rows))
+    save("quant.json", stamp(f"llama.cpp {version()}", bench_args=a.bench_args, gate_thresholds=gate, kld_base=Path(base).name, rows=rows))
 
 
 if __name__ == "__main__":

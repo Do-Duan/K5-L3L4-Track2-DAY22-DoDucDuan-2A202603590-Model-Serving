@@ -1,0 +1,255 @@
+{
+ "config": "LLAMA_ARG_FLASH_ATTN=on GGML_VK_DISABLE_COOPMAT=1",
+ "env": {
+  "GGML_VK_DISABLE_COOPMAT": "1",
+  "GGML_VK_VISIBLE_DEVICES": "0",
+  "LLAMA_ARG_FLASH_ATTN": "on"
+ },
+ "vi": {
+  "n": 30,
+  "correct": 23,
+  "score_pct": 76.66666666666667,
+  "items": [
+   {
+    "id": "vi00",
+    "kind": "weight_sum",
+    "ok": true,
+    "answer": "910",
+    "output": "364 + 368 + 178 = 910 kg.",
+    "error": ""
+   },
+   {
+    "id": "vi01",
+    "kind": "plate",
+    "ok": true,
+    "answer": "51C-205.66",
+    "output": "Biển số: 51C-205.66",
+    "error": ""
+   },
+   {
+    "id": "vi02",
+    "kind": "depot_city",
+    "ok": true,
+    "answer": "Cần Thơ",
+    "output": "Cần Thơ",
+    "error": ""
+   },
+   {
+    "id": "vi03",
+    "kind": "cod_rule",
+    "ok": true,
+    "answer": "không",
+    "output": "Không.",
+    "error": ""
+   },
+   {
+    "id": "vi04",
+    "kind": "status",
+    "ok": true,
+    "answer": "chờ lấy hàng",
+    "output": "chờ lấy hàng",
+    "error": ""
+   },
+   {
+    "id": "vi05",
+    "kind": "overload",
+    "ok": false,
+    "answer": "có",
+    "output": "Không.",
+    "error": ""
+   },
+   {
+    "id": "vi06",
+    "kind": "count",
+    "ok": true,
+    "answer": "6",
+    "output": "Số đơn chờ xe: 6",
+    "error": ""
+   },
+   {
+    "id": "vi07",
+    "kind": "phone3",
+    "ok": true,
+    "answer": "969",
+    "output": "3 chữ số cuối: 969",
+    "error": ""
+   },
+   {
+    "id": "vi08",
+    "kind": "time_add",
+    "ok": false,
+    "answer": "16:45",
+    "output": "15:15 + 90 phút = 16:05",
+    "error": ""
+   },
+   {
+    "id": "vi09",
+    "kind": "medical",
+    "ok": true,
+    "answer": "có",
+    "output": "có",
+    "error": ""
+   },
+   {
+    "id": "vi10",
+    "kind": "weight_sum",
+    "ok": true,
+    "answer": "1846",
+    "output": "Tổng khối lượng ba kiện là 736 + 365 + 745 = 1846 kg.",
+    "error": ""
+   },
+   {
+    "id": "vi11",
+    "kind": "plate",
+    "ok": true,
+    "answer": "36K-226.84",
+    "output": "biển số 36K-226.84",
+    "error": ""
+   },
+   {
+    "id": "vi12",
+    "kind": "depot_city",
+    "ok": true,
+    "answer": "Hà Nội",
+    "output": "Hà Nội",
+    "error": ""
+   },
+   {
+    "id": "vi13",
+    "kind": "cod_rule",
+    "ok": true,
+    "answer": "không",
+    "output": "Không.",
+    "error": ""
+   },
+   {
+    "id": "vi14",
+    "kind": "status",
+    "ok": true,
+    "answer": "đã giao",
+    "output": "đã giao",
+    "error": ""
+   },
+   {
+    "id": "vi15",
+    "kind": "overload",
+    "ok": true,
+    "answer": "không",
+    "output": "Không.",
+    "error": ""
+   },
+   {
+    "id": "vi16",
+    "kind": "count",
+    "ok": true,
+    "answer": "5",
+    "output": "Số đơn chờ xe: 5",
+    "error": ""
+   },
+   {
+    "id": "vi17",
+    "kind": "phone3",
+    "ok": false,
+    "answer": "083",
+    "output": "Ba số cuối điện thoại của khách là 908.",
+    "error": ""
+   },
+   {
+    "id": "vi18",
+    "kind": "time_add",
+    "ok": true,
+    "answer": "14:45",
+    "output": "14:45",
+    "error": ""
+   },
+   {
+    "id": "vi19",
+    "kind": "medical",
+    "ok": false,
+    "answer": "không",
+    "output": "Có.",
+    "error": ""
+   },
+   {
+    "id": "vi20",
+    "kind": "weight_sum",
+    "ok": true,
+    "answer": "1674",
+    "output": "Tổng khối lượng ba kiện là 232 + 747 + 695 = 1674 kg.",
+    "error": ""
+   },
+   {
+    "id": "vi21",
+    "kind": "plate",
+    "ok": true,
+    "answer": "43H-423.61",
+    "output": "Biển số: 43H-423.61",
+    "error": ""
+   },
+   {
+    "id": "vi22",
+    "kind": "depot_city",
+    "ok": true,
+    "answer": "Đà Nẵng",
+    "output": "DN1 = Đà Nẵng.",
+    "error": ""
+   },
+   {
+    "id": "vi23",
+    "kind": "cod_rule",
+    "ok": true,
+    "answer": "không",
+    "output": "Không.",
+    "error": ""
+   },
+   {
+    "id": "vi24",
+    "kind": "status",
+    "ok": true,
+    "answer": "giao thất bại",
+    "output": "giao thất bại",
+    "error": ""
+   },
+   {
+    "id": "vi25",
+    "kind": "overload",
+    "ok": false,
+    "answer": "có",
+    "output": "Không.",
+    "error": ""
+   },
+   {
+    "id": "vi26",
+    "kind": "count",
+    "ok": true,
+    "answer": "4",
+    "output": "Số đơn chờ xe: 4",
+    "error": ""
+   },
+   {
+    "id": "vi27",
+    "kind": "phone3",
+    "ok": true,
+    "answer": "716",
+    "output": "3 chữ số cuối: 716",
+    "error": ""
+   },
+   {
+    "id": "vi28",
+    "kind": "time_add",
+    "ok": false,
+    "answer": "11:30",
+    "output": "10:00 + 90 phút = 19:00",
+    "error": ""
+   },
+   {
+    "id": "vi29",
+    "kind": "medical",
+    "ok": false,
+    "answer": "không",
+    "output": "Có.",
+    "error": ""
+   }
+  ]
+ }
+}
