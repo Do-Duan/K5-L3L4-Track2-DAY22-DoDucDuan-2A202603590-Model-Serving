@@ -43,7 +43,9 @@ def machine() -> dict:
 
 
 def stamp(engine: str, **extra) -> dict:
-    return {"created": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "engine": engine, "machine": machine(), **extra}
+    # env vars that change what llama.cpp computes (e.g. flash attention off, which GPU): part of the flags, so record them
+    env = {k: v for k, v in os.environ.items() if k.startswith(("LLAMA_ARG_", "GGML_VK_", "CUDA_VISIBLE"))}
+    return {"created": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "engine": engine, "machine": machine(), "env": env, **extra}
 
 
 def save(name: str, data: dict) -> Path:
